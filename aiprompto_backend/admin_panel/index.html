@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompto Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Admin Panel</h1>
+        <div class="api-key-section">
+            <label>API Key:</label>
+            <input type="password" id="apiKeyInput" placeholder="Enter admin API key" value="your-secret-admin-key-123">
+            <button id="setApiKeyBtn">Set Key</button>
+        </div>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="categories">Categories</button>
+            <button class="tab-btn" data-tab="works">Works</button>
+            <button class="tab-btn" data-tab="ads">Ads Keys</button>
+            <button class="tab-btn" data-tab="privacy">Privacy Policy</button>
+        </div>
+
+        <!-- Categories Tab -->
+        <div id="categoriesTab" class="tab-content active">
+            <h2>Categories</h2>
+            <button id="addCategoryBtn">+ Add Category</button>
+            <div id="categoriesList"></div>
+        </div>
+
+        <!-- Works Tab -->
+        <div id="worksTab" class="tab-content">
+            <h2>Works</h2>
+            <button id="addWorkBtn">+ Add Work</button>
+            <div id="worksList"></div>
+        </div>
+
+        <!-- Ads Keys Tab -->
+        <div id="adsTab" class="tab-content">
+            <h2>Ad Keys</h2>
+            <form id="adsForm">
+                <label>Banner Ad:</label><input type="text" id="bannerAd" name="bannerAd"><br>
+                <label>Interstitial Ad:</label><input type="text" id="intestrialAd"><br>
+                <label>Rewarded Ad:</label><input type="text" id="rewardedAd"><br>
+                <label>Native Ad:</label><input type="text" id="nativeAd"><br>
+                <label>Ad Counter (opens):</label><input type="number" id="adCounter"><br>
+                <label>Ad Show After (scroll):</label><input type="number" id="adShowAfter"><br>
+                <button type="submit">Update Ads Keys</button>
+            </form>
+        </div>
+
+        <!-- Privacy Tab -->
+        <div id="privacyTab" class="tab-content">
+            <h2>Privacy Policy</h2>
+            <form id="privacyForm">
+                <label>URL:</label><input type="text" id="privacyUrl"><br>
+                <label>Terms & Conditions:</label><textarea id="termsConditions" rows="5"></textarea><br>
+                <button type="submit">Update Privacy Policy</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for add/edit -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
